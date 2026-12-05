@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="국내 채용 공고 가운데 C#, .NET, 병원 정보와 맞는 것만 하루 한 번 모아서 보여 줍니다.">
+<meta name="description" content="15년 경력의 C#과 병원 정보 기준으로, 연봉과 근무 조건까지 반영한 국내 채용 적합 점수를 보여 줍니다.">
 <title>국내 맞춤 채용</title>
 <style>
 *{box-sizing:border-box}
@@ -23,6 +23,13 @@ footer{text-align:center;color:#888;font-size:13px;margin-top:25px}
 .filter-btn.active{background:#222;color:#fff;border-color:#222}
 .news-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .news-item{display:flex;flex-direction:column;min-height:180px;background:#fff;border-radius:14px;padding:18px;box-shadow:0 2px 12px rgba(0,0,0,.06)}
+.card-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.fit{flex:0 0 auto;min-width:64px;text-align:center;border-radius:12px;padding:8px 10px;font-size:18px;font-weight:800;line-height:1.2}
+.fit small{display:block;font-size:11px;font-weight:700;margin-top:2px}
+.fit.high{background:#e7f6ec;color:#1d7a45}
+.fit.mid{background:#fff4e5;color:#9a5b00}
+.fit.low{background:#f1f2f4;color:#666}
+.fit-parts{margin:0 0 8px;color:#6b7280;font-size:12px}
 .news-meta{display:flex;flex-wrap:wrap;gap:7px;align-items:center;font-size:12px;color:#777;margin-bottom:10px}
 .badge{padding:3px 7px;border-radius:999px;background:#eef2f8;color:#40506a;font-weight:700}
 .badge.new{background:#e7f6ec;color:#1d7a45}
@@ -52,7 +59,7 @@ footer{text-align:center;color:#888;font-size:13px;margin-top:25px}
 <div class="container">
 <header>
 <h1>국내 맞춤 채용</h1>
-<p class="subtitle">국내 공고만, 하루 한 번, C#과 .NET, 병원 정보 쪽 채용만 모읍니다.</p>
+<p class="subtitle">국내 공고만 하루 한 번 모으고, 15년 경력과 연봉, 근무 조건으로 점수를 매깁니다.</p>
 </header>
 
 <section class="news-section" aria-labelledby="jobs-title">
@@ -74,8 +81,9 @@ footer{text-align:center;color:#888;font-size:13px;margin-top:25px}
 <p id="basisNote"></p>
 <div id="keywordList" class="keywords"></div>
 </div>
-<p class="method-note">국내 공고만 모읍니다. 지원 전에 원티드 원문을 확인하세요.</p>
+<p class="method-note">점수는 기술 40, 경력 25, 연봉 15, 근무 20을 더한 값입니다. 요구 연차가 15년보다 짧으면 경력 점수가 내려갑니다. 연봉이 공고에 없으면 그 항목은 낮게 두고, 연봉 숫자는 올리지 않습니다. 제주나 재택이 아니면 근무 점수가 낮습니다. 지원 전에 원티드 원문을 확인하세요.</p>
 </section>
+<div id="levelFilters" class="filters" aria-label="점수 필터"></div>
 <div id="filters" class="filters" aria-label="분야 필터"></div>
 <div id="jobGrid" class="news-grid" aria-live="polite">
 <div class="news-state">공고를 불러오는 중입니다.</div>
@@ -87,7 +95,8 @@ footer{text-align:center;color:#888;font-size:13px;margin-top:25px}
 
 <script>
 let jobs=[];
-let activeFilter="전체";
+let categoryFilter="전체";
+let levelFilter="전체";
 
 function formatWhen(value){
  const date=new Date(value);
@@ -96,27 +105,38 @@ function formatWhen(value){
 }
 
 function filteredJobs(){
- if(activeFilter==="전체") return jobs;
- if(activeFilter==="새 공고") return jobs.filter(item=>item.isNew);
- return jobs.filter(item=>item.category===activeFilter);
+ return jobs.filter(item=>{
+  const levelOk=levelFilter==="전체"||item.fitLevel===levelFilter;
+  const categoryOk=categoryFilter==="전체"||item.category===categoryFilter||(categoryFilter==="새 공고"&&item.isNew);
+  return levelOk&&categoryOk;
+ });
 }
 
-function renderFilters(groups){
- const box=document.getElementById("filters");
- const names=["전체",...groups];
- if(jobs.some(item=>item.isNew)) names.push("새 공고");
+function renderChoice(box, names, current, choose){
  box.innerHTML="";
  names.forEach(name=>{
   const button=document.createElement("button");
   button.type="button";
-  button.className="filter-btn"+(name===activeFilter?" active":"");
+  button.className="filter-btn"+(name===current?" active":"");
   button.textContent=name;
-  button.addEventListener("click",()=>{
-   activeFilter=name;
-   renderFilters(groups);
-   renderJobs();
-  });
+  button.addEventListener("click",()=>choose(name));
   box.appendChild(button);
+ });
+}
+
+function renderFilters(groups){
+ const levels=["전체","추천","보통","낮음"];
+ renderChoice(document.getElementById("levelFilters"), levels, levelFilter, name=>{
+  levelFilter=name;
+  renderFilters(groups);
+  renderJobs();
+ });
+ const names=["전체",...groups];
+ if(jobs.some(item=>item.isNew)) names.push("새 공고");
+ renderChoice(document.getElementById("filters"), names, categoryFilter, name=>{
+  categoryFilter=name;
+  renderFilters(groups);
+  renderJobs();
  });
 }
 
@@ -132,39 +152,55 @@ function renderJobs(){
   return;
  }
  visible.forEach(item=>{
-  const card=document.createElement("article");
-  card.className="news-item";
-  const meta=document.createElement("div");
-  meta.className="news-meta";
-  const bits=[item.category,item.location,item.employment,item.deadline==="상시"?"상시":"마감 "+item.deadline].filter(Boolean);
-  if(item.newbie) bits.push("신입 가능");
-  bits.forEach(text=>{
-   const badge=document.createElement("span");
-   badge.className="badge";
-   badge.textContent=text;
-   meta.appendChild(badge);
-  });
-  if(item.isNew){
-   const badge=document.createElement("span");
-   badge.className="badge new";
-   badge.textContent="새 공고";
-   meta.appendChild(badge);
-  }
-  const title=document.createElement("h3");
-  title.textContent=item.title;
-  const company=document.createElement("p");
-  company.className="company";
-  company.textContent=item.company;
-  const summary=document.createElement("p");
-  summary.className="news-summary";
-  summary.textContent=item.summary;
-  const link=document.createElement("a");
-  link.className="news-link";
-  link.href=item.url;
-  link.target="_blank";
-  link.rel="noopener noreferrer";
-  link.textContent="원티드에서 보기";
-  card.append(meta,title,company,summary,link);
+ const card=document.createElement("article");
+ card.className="news-item";
+ const top=document.createElement("div");
+ top.className="card-top";
+ const main=document.createElement("div");
+ const meta=document.createElement("div");
+ meta.className="news-meta";
+ const bits=[item.fitLevel,item.category,item.yearLabel,item.location,item.employment,item.payLabel].concat(item.workTags||[]);
+ if(item.deadline&&item.deadline!=="상시") bits.push("마감 "+item.deadline);
+ else bits.push("상시");
+ bits.filter(Boolean).forEach(text=>{
+  const badge=document.createElement("span");
+  badge.className="badge"+(text===item.fitLevel?" "+(item.fit>=70?"new":""):"");
+  badge.textContent=text;
+  meta.appendChild(badge);
+ });
+ if(item.isNew){
+  const badge=document.createElement("span");
+  badge.className="badge new";
+  badge.textContent="새 공고";
+  meta.appendChild(badge);
+ }
+ const title=document.createElement("h3");
+ title.textContent=item.title;
+ const company=document.createElement("p");
+ company.className="company";
+ company.textContent=item.company;
+ main.append(meta,title,company);
+ const score=document.createElement("div");
+ const band=item.fit>=70?"high":item.fit>=50?"mid":"low";
+ score.className="fit "+band;
+ score.textContent=(item.fit??0)+"점";
+ const level=document.createElement("small");
+ level.textContent=item.fitLevel||"";
+ score.appendChild(level);
+ top.append(main,score);
+ const parts=document.createElement("p");
+ parts.className="fit-parts";
+ parts.textContent=item.parts||"";
+ const summary=document.createElement("p");
+ summary.className="news-summary";
+ summary.textContent=item.summary;
+ const link=document.createElement("a");
+ link.className="news-link";
+ link.href=item.url;
+ link.target="_blank";
+ link.rel="noopener noreferrer";
+ link.textContent="원티드에서 보기";
+ card.append(top,parts,summary,link);
   grid.appendChild(card);
  });
 }
@@ -172,11 +208,12 @@ function renderJobs(){
 function renderPage(data){
  jobs=Array.isArray(data.items)?data.items:[];
  const fresh=jobs.filter(item=>item.isNew).length;
+ const best=jobs.reduce((max,item)=>Math.max(max,item.fit||0),0);
  document.getElementById("updatedAt").textContent=data.generatedAt?formatWhen(data.generatedAt)+" 업데이트":"";
  document.getElementById("jobStats").innerHTML=[
   ["국내",jobs.length+"개"],
-  ["새 공고",fresh+"개"],
-  ["출처","원티드"]
+  ["최고",best+"점"],
+  ["새 공고",fresh+"개"]
  ].map(([label,value])=>`<span class="stat">${label} ${value}</span>`).join("");
  const insights=document.getElementById("insights");
  const briefing=Array.isArray(data.briefing)?data.briefing.filter(Boolean):[];

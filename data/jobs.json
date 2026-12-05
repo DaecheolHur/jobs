@@ -1,17 +1,18 @@
 {
-  "generatedAt": "2026-12-05T04:58:26.742060Z",
+  "generatedAt": "2026-12-05T05:12:31.146065Z",
   "region": "한국",
   "source": "원티드",
   "briefingSource": "rules",
   "briefing": [
-    "오늘 국내 공고 10개를 골랐습니다.",
-    "분야별로 C#/.NET 9개, 의료정보 1개입니다.",
-    "먼저 볼 만한 공고는 스포츠투아이의 솔루션 응용 SW 개발자–(C#/.NET · Windows 응용프로그램 / API)입니다.",
-    "이번 수집에는 제주 근무 공고가 없습니다."
+    "오늘 10개 공고에 적합 점수를 붙였습니다.",
+    "가장 높은 점수는 스포츠투아이의 72점입니다.",
+    "15년 경력보다 요구 연차가 짧으면 경력 점수가 낮아집니다.",
+    "이번 목록에는 연봉이 적힌 공고가 없습니다. 그 항목은 낮게 두었습니다.",
+    "제주나 재택 공고는 없습니다. 다른 지역 출근은 근무 점수가 낮습니다."
   ],
   "profile": {
     "headline": "C# · .NET · 의료정보",
-    "note": "병원 정보시스템과 Windows 응용 프로그램을 만들어 온 경력 기준입니다. 제목이나 하는 일에 C#, .NET, WPF, EMR이 있는 국내 공고만 고릅니다. 전화, 메일, 주소, 연봉은 넣지 마세요.",
+    "note": "15년 경력의 병원 정보시스템, Windows 응용 개발 기준입니다. 점수는 기술, 경력 연차, 연봉, 근무 조건을 더합니다. 전화, 메일, 주소, 연봉 숫자는 넣지 마세요.",
     "groups": [
       "C#/.NET",
       "의료정보"
@@ -50,8 +51,44 @@
         "c#",
         ".net"
       ],
-      "score": 4,
-      "summary": "C#/.NET 기준과 맞습니다. 제목에서 찾은 단어: c#, .net",
+      "score": 72,
+      "summary": "제목에 C# 또는 .NET이 있습니다. Windows 응용 경험과 겹칩니다. 요구 연차는 3년에서 10년입니다. 15년보다 조금 짧습니다. 연봉이 공고에 없습니다. 근무지는 경기이고 재택 설명이 없습니다. 반영: 유연근무.",
+      "fit": 72,
+      "fitLevel": "추천",
+      "parts": "기술 38 · 경력 16 · 연봉 6 · 근무 12",
+      "yearLabel": "경력 3–10년",
+      "payLabel": "연봉 미기재",
+      "workTags": [
+        "유연근무"
+      ],
+      "isNew": false
+    },
+    {
+      "id": 396025,
+      "title": ".NET 풀스택 개발자",
+      "company": "필라넷",
+      "location": "서울",
+      "employment": "정규직",
+      "newbie": false,
+      "deadline": "상시",
+      "url": "https://www.wanted.co.kr/wd/396025",
+      "source": "원티드",
+      "country": "한국",
+      "storyKey": "wanted:396025",
+      "category": "C#/.NET",
+      "keywords": [
+        ".net"
+      ],
+      "score": 67,
+      "summary": "제목에 C# 또는 .NET이 있습니다. 요구 연차는 7년에서 15년입니다. 15년 경력이 그 안에 들어갑니다. 연봉이 공고에 없습니다. 근무지는 서울이고 재택 설명이 없습니다. 반영: 유연근무.",
+      "fit": 67,
+      "fitLevel": "보통",
+      "parts": "기술 24 · 경력 25 · 연봉 6 · 근무 12",
+      "yearLabel": "경력 7–15년",
+      "payLabel": "연봉 미기재",
+      "workTags": [
+        "유연근무"
+      ],
       "isNew": false
     },
     {
@@ -71,128 +108,14 @@
         "c#",
         "wpf"
       ],
-      "score": 4,
-      "summary": "C#/.NET 기준과 맞습니다. 제목에서 찾은 단어: c#, wpf",
-      "isNew": false
-    },
-    {
-      "id": 396025,
-      "title": ".NET 풀스택 개발자",
-      "company": "필라넷",
-      "location": "서울",
-      "employment": "정규직",
-      "newbie": false,
-      "deadline": "상시",
-      "url": "https://www.wanted.co.kr/wd/396025",
-      "source": "원티드",
-      "country": "한국",
-      "storyKey": "wanted:396025",
-      "category": "C#/.NET",
-      "keywords": [
-        ".net"
-      ],
-      "score": 3,
-      "summary": "C#/.NET 기준과 맞습니다. 제목에서 찾은 단어: .net",
-      "isNew": false
-    },
-    {
-      "id": 393171,
-      "title": "[EMR/CRM] Product Engineer",
-      "company": "인티그레이션(메디스트림)",
-      "location": "서울",
-      "employment": "정규직",
-      "newbie": true,
-      "deadline": "상시",
-      "url": "https://www.wanted.co.kr/wd/393171",
-      "source": "원티드",
-      "country": "한국",
-      "storyKey": "wanted:393171",
-      "category": "의료정보",
-      "keywords": [
-        "emr"
-      ],
-      "score": 3,
-      "summary": "의료정보 기준과 맞습니다. 제목에서 찾은 단어: emr",
-      "isNew": false
-    },
-    {
-      "id": 390062,
-      "title": "웹 풀스택 개발자 (주언어: .NET)",
-      "company": "스포츠투아이",
-      "location": "경기",
-      "employment": "정규직",
-      "newbie": true,
-      "deadline": "상시",
-      "url": "https://www.wanted.co.kr/wd/390062",
-      "source": "원티드",
-      "country": "한국",
-      "storyKey": "wanted:390062",
-      "category": "C#/.NET",
-      "keywords": [
-        ".net"
-      ],
-      "score": 3,
-      "summary": "C#/.NET 기준과 맞습니다. 제목에서 찾은 단어: .net",
-      "isNew": false
-    },
-    {
-      "id": 388482,
-      "title": "[성남] 백엔드 개발자 (C# 개발자 우대)",
-      "company": "미스터마인드",
-      "location": "경기",
-      "employment": "정규직",
-      "newbie": false,
-      "deadline": "상시",
-      "url": "https://www.wanted.co.kr/wd/388482",
-      "source": "원티드",
-      "country": "한국",
-      "storyKey": "wanted:388482",
-      "category": "C#/.NET",
-      "keywords": [
-        "c#"
-      ],
-      "score": 3,
-      "summary": "C#/.NET 기준과 맞습니다. 제목에서 찾은 단어: c#",
-      "isNew": false
-    },
-    {
-      "id": 361810,
-      "title": "솔루션 풀스텍 .NET 개발자",
-      "company": "이지케어텍",
-      "location": "서울",
-      "employment": "정규직",
-      "newbie": false,
-      "deadline": "상시",
-      "url": "https://www.wanted.co.kr/wd/361810",
-      "source": "원티드",
-      "country": "한국",
-      "storyKey": "wanted:361810",
-      "category": "C#/.NET",
-      "keywords": [
-        ".net"
-      ],
-      "score": 3,
-      "summary": "C#/.NET 기준과 맞습니다. 제목에서 찾은 단어: .net",
-      "isNew": false
-    },
-    {
-      "id": 346301,
-      "title": "C#/Python 소프트웨어 개발자 (건축 분야)",
-      "company": "써냅스",
-      "location": "서울",
-      "employment": "정규직",
-      "newbie": true,
-      "deadline": "상시",
-      "url": "https://www.wanted.co.kr/wd/346301",
-      "source": "원티드",
-      "country": "한국",
-      "storyKey": "wanted:346301",
-      "category": "C#/.NET",
-      "keywords": [
-        "c#"
-      ],
-      "score": 3,
-      "summary": "C#/.NET 기준과 맞습니다. 제목에서 찾은 단어: c#",
+      "score": 64,
+      "summary": "제목에 C# 또는 .NET이 있습니다. Windows 응용 경험과 겹칩니다. 요구 연차는 신입부터 10년입니다. 15년보다 조금 짧습니다. 연봉이 공고에 없습니다. 근무지는 서울이고 재택 설명이 없습니다.",
+      "fit": 64,
+      "fitLevel": "보통",
+      "parts": "기술 34 · 경력 16 · 연봉 6 · 근무 8",
+      "yearLabel": "신입~10년",
+      "payLabel": "연봉 미기재",
+      "workTags": [],
       "isNew": false
     },
     {
@@ -211,8 +134,96 @@
       "keywords": [
         "c#"
       ],
-      "score": 3,
-      "summary": "C#/.NET 기준과 맞습니다. 제목에서 찾은 단어: c#",
+      "score": 62,
+      "summary": "제목에 C# 또는 .NET이 있습니다. 요구 연차는 5년에서 11년입니다. 15년보다 조금 짧습니다. 연봉이 공고에 없습니다. 근무지는 서울이고 재택 설명이 없습니다. 반영: 유연근무.",
+      "fit": 62,
+      "fitLevel": "보통",
+      "parts": "기술 28 · 경력 16 · 연봉 6 · 근무 12",
+      "yearLabel": "경력 5–11년",
+      "payLabel": "연봉 미기재",
+      "workTags": [
+        "유연근무"
+      ],
+      "isNew": false
+    },
+    {
+      "id": 388482,
+      "title": "[성남] 백엔드 개발자 (C# 개발자 우대)",
+      "company": "미스터마인드",
+      "location": "경기",
+      "employment": "정규직",
+      "newbie": false,
+      "deadline": "상시",
+      "url": "https://www.wanted.co.kr/wd/388482",
+      "source": "원티드",
+      "country": "한국",
+      "storyKey": "wanted:388482",
+      "category": "C#/.NET",
+      "keywords": [
+        "c#"
+      ],
+      "score": 48,
+      "summary": "C#은 우대 조건입니다. 요구 연차는 5년에서 10년입니다. 15년보다 조금 짧습니다. 연봉이 공고에 없습니다. 근무지는 경기이고 재택 설명이 없습니다.",
+      "fit": 48,
+      "fitLevel": "낮음",
+      "parts": "기술 18 · 경력 16 · 연봉 6 · 근무 8",
+      "yearLabel": "경력 5–10년",
+      "payLabel": "연봉 미기재",
+      "workTags": [],
+      "isNew": false
+    },
+    {
+      "id": 393171,
+      "title": "[EMR/CRM] Product Engineer",
+      "company": "인티그레이션(메디스트림)",
+      "location": "서울",
+      "employment": "정규직",
+      "newbie": true,
+      "deadline": "상시",
+      "url": "https://www.wanted.co.kr/wd/393171",
+      "source": "원티드",
+      "country": "한국",
+      "storyKey": "wanted:393171",
+      "category": "의료정보",
+      "keywords": [
+        "emr"
+      ],
+      "score": 42,
+      "summary": "제목과 하는 일에서 C#이나 .NET을 찾지 못했습니다. 병원 정보 분야입니다. 요구 연차는 신입부터 10년입니다. 15년보다 조금 짧습니다. 연봉이 공고에 없습니다. 근무지는 서울이고 재택 설명이 없습니다.",
+      "fit": 42,
+      "fitLevel": "낮음",
+      "parts": "기술 12 · 경력 16 · 연봉 6 · 근무 8",
+      "yearLabel": "신입~10년",
+      "payLabel": "연봉 미기재",
+      "workTags": [],
+      "isNew": false
+    },
+    {
+      "id": 390062,
+      "title": "웹 풀스택 개발자 (주언어: .NET)",
+      "company": "스포츠투아이",
+      "location": "경기",
+      "employment": "정규직",
+      "newbie": true,
+      "deadline": "상시",
+      "url": "https://www.wanted.co.kr/wd/390062",
+      "source": "원티드",
+      "country": "한국",
+      "storyKey": "wanted:390062",
+      "category": "C#/.NET",
+      "keywords": [
+        ".net"
+      ],
+      "score": 40,
+      "summary": "제목에 C# 또는 .NET이 있습니다. Windows 응용 경험과 겹칩니다. 요구 연차는 신입부터 2년입니다. 15년 경력과는 거리가 큽니다. 요구 상한이 5년 이하라 점수를 더 낮췄습니다. 연봉이 공고에 없습니다. 근무지는 경기이고 재택 설명이 없습니다. 반영: 유연근무.",
+      "fit": 40,
+      "fitLevel": "낮음",
+      "parts": "기술 38 · 경력 4 · 연봉 6 · 근무 12 · 연차 -20",
+      "yearLabel": "신입~2년",
+      "payLabel": "연봉 미기재",
+      "workTags": [
+        "유연근무"
+      ],
       "isNew": false
     },
     {
@@ -231,8 +242,66 @@
       "keywords": [
         "c#"
       ],
-      "score": 1,
-      "summary": "C#/.NET 기준과 맞습니다. 모집 내용에서 찾은 단어: c#",
+      "score": 22,
+      "summary": "하는 일에 C# 또는 .NET이 있습니다. Windows 응용 경험과 겹칩니다. 요구 연차는 1년에서 5년입니다. 15년 경력과는 거리가 큽니다. 요구 상한이 5년 이하라 점수를 더 낮췄습니다. 연봉이 공고에 없습니다. 근무지는 경기이고 재택 설명이 없습니다.",
+      "fit": 22,
+      "fitLevel": "낮음",
+      "parts": "기술 24 · 경력 4 · 연봉 6 · 근무 8 · 연차 -20",
+      "yearLabel": "경력 1–5년",
+      "payLabel": "연봉 미기재",
+      "workTags": [],
+      "isNew": false
+    },
+    {
+      "id": 361810,
+      "title": "솔루션 풀스텍 .NET 개발자",
+      "company": "이지케어텍",
+      "location": "서울",
+      "employment": "정규직",
+      "newbie": false,
+      "deadline": "상시",
+      "url": "https://www.wanted.co.kr/wd/361810",
+      "source": "원티드",
+      "country": "한국",
+      "storyKey": "wanted:361810",
+      "category": "C#/.NET",
+      "keywords": [
+        ".net"
+      ],
+      "score": 22,
+      "summary": "제목에 C# 또는 .NET이 있습니다. 요구 연차는 1년에서 5년입니다. 15년 경력과는 거리가 큽니다. 요구 상한이 5년 이하라 점수를 더 낮췄습니다. 연봉이 공고에 없습니다. 근무지는 서울이고 재택 설명이 없습니다.",
+      "fit": 22,
+      "fitLevel": "낮음",
+      "parts": "기술 24 · 경력 4 · 연봉 6 · 근무 8 · 연차 -20",
+      "yearLabel": "경력 1–5년",
+      "payLabel": "연봉 미기재",
+      "workTags": [],
+      "isNew": false
+    },
+    {
+      "id": 346301,
+      "title": "C#/Python 소프트웨어 개발자 (건축 분야)",
+      "company": "써냅스",
+      "location": "서울",
+      "employment": "정규직",
+      "newbie": true,
+      "deadline": "상시",
+      "url": "https://www.wanted.co.kr/wd/346301",
+      "source": "원티드",
+      "country": "한국",
+      "storyKey": "wanted:346301",
+      "category": "C#/.NET",
+      "keywords": [
+        "c#"
+      ],
+      "score": 22,
+      "summary": "제목에 C# 또는 .NET이 있습니다. 요구 연차는 신입부터 4년입니다. 15년 경력과는 거리가 큽니다. 요구 상한이 5년 이하라 점수를 더 낮췄습니다. 연봉이 공고에 없습니다. 근무지는 서울이고 재택 설명이 없습니다.",
+      "fit": 22,
+      "fitLevel": "낮음",
+      "parts": "기술 24 · 경력 4 · 연봉 6 · 근무 8 · 연차 -20",
+      "yearLabel": "신입~4년",
+      "payLabel": "연봉 미기재",
+      "workTags": [],
       "isNew": false
     }
   ]
