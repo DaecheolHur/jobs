@@ -287,21 +287,18 @@ def year_span(start: int | None, end: int | None) -> str:
     return f"{end}년 이하"
 
 
-def career_score(start: int | None, end: int | None, years: int) -> tuple[int, str]:
-    if start is None and end is None:
-        return 14, "요구 경력 연차가 없습니다."
-    span = year_span(start, end)
+def career_points(start: int | None, end: int | None, years: int | None) -> int:
+    if years is None or (start is None and end is None):
+        return 14
     if end is not None and end <= 5:
-        return 4, f"요구 연차는 {span}입니다. 15년 경력과는 거리가 큽니다."
+        return 4
     if end is not None and (start or 0) <= years <= end:
-        return 25, f"요구 연차는 {span}입니다. 15년 경력이 그 안에 들어갑니다."
+        return 25
     if end is not None and years > end:
-        if end <= 8:
-            return 10, f"요구 연차는 {span}입니다. 15년보다 짧습니다."
-        return 16, f"요구 연차는 {span}입니다. 15년보다 조금 짧습니다."
+        return 10 if end <= 8 else 16
     if start and years >= start:
-        return 22, f"경력 {start}년 이상을 찾아 15년 경력과 맞습니다."
-    return 12, "경력 조건을 일부만 확인했습니다."
+        return 22
+    return 12
 
 
 def salary_numbers(text: str) -> list[int]:
@@ -318,22 +315,19 @@ def salary_numbers(text: str) -> list[int]:
     return found
 
 
-def salary_score(text: str, current: int | None) -> tuple[int, str, str]:
+def salary_points(text: str, current: int | None) -> int:
     numbers = salary_numbers(text)
-    if not numbers:
-        return 6, "연봉이 공고에 없습니다.", "연봉 미기재"
+    if not numbers or not current:
+        return 6 if not numbers else 8
     low, high = min(numbers), max(numbers)
-    shown = f"연봉 {low}만" if low == high else f"연봉 {low}~{high}만"
-    if not current:
-        return 8, "연봉이 적혀 있습니다.", shown
     if high < int(current * 0.9):
-        return 3, "적힌 연봉이 지금 수준보다 낮습니다.", shown
+        return 3
     if low >= current:
-        return 15, "적힌 연봉이 지금 수준보다 높거나 같습니다.", shown
-    return 12, "적힌 연봉이 지금 수준과 겹칩니다.", shown
+        return 15
+    return 12
 
 
-def work_score(title: str, text: str, location: str, employment: str, home: str) -> tuple[int, str, list[str]]:
+def work_points(title: str, text: str, location: str, employment: str, home: str) -> tuple[int, list[str]]:
     blob = f"{title}\n{text}"
     remote = re.search(r"재택|원격\s*근무|풀재택", blob) is not None
     flexible = re.search(r"유연근무|유연 근무|유연한 업무|시차출근|자율\s*출근|자유롭게 출근", text) is not None
@@ -341,14 +335,11 @@ def work_score(title: str, text: str, location: str, employment: str, home: str)
     tags = []
     if home and home in location:
         points = 16
-        note = f"근무지가 {location}입니다."
     elif remote:
         points = 14
-        note = "재택이나 원격 근무가 있습니다."
         tags.append("재택")
     else:
         points = 6
-        note = f"근무지는 {location}이고 재택 설명이 없습니다."
     if flexible:
         points += 4
         tags.append("유연근무")
@@ -359,10 +350,7 @@ def work_score(title: str, text: str, location: str, employment: str, home: str)
         tags.append("계약직")
     if overtime:
         points -= 4
-        tags.append("야근")
-    if tags:
-        note = note.rstrip(".") + ". 반영: " + ", ".join(tags) + "."
-    return max(0, min(20, points)), note, tags
+    return max(0, min(20, points)), tags
 
 
 def score_job(job: dict, detail: dict, profile: dict, private: dict) -> None:
@@ -371,18 +359,16 @@ def score_job(job: dict, detail: dict, profile: dict, private: dict) -> None:
     end = as_int(detail.get("annual_to"))
     if end == 0:
         end = None
-    years = int(profile.get("careerYears") or 15)
-    home = str(profile.get("home") or "제주")
+    years = as_int(private.get("careerYears"))
+    home = str(private.get("home") or "")
     current_pay = as_int(private.get("salaryManwon"))
     skill, skill_note = skill_score(job["title"], text)
-    career, career_note = career_score(start, end, years)
-    pay, pay_note, pay_label = salary_score(text, current_pay)
-    place, place_note, tags = work_score(
+    career = career_points(start, end, years)
+    pay = salary_points(text, current_pay)
+    place, tags = work_points(
         job["title"], text, job["location"], job.get("employment") or "", home
     )
-    junior_penalty = 20 if end is not None and end <= 5 else 0
-    if junior_penalty:
-        career_note = career_note.rstrip(".") + ". 요구 상한이 5년 이하라 점수를 더 낮췄습니다."
+    junior_penalty = 20 if years is not None and end is not None and end <= 5 else 0
     fit = max(0, min(100, skill + career + pay + place - junior_penalty))
     if fit >= 70:
         level = "추천"
@@ -390,16 +376,23 @@ def score_job(job: dict, detail: dict, profile: dict, private: dict) -> None:
         level = "보통"
     else:
         level = "낮음"
+    sentences = [skill_note]
+    if start is not None or end is not None:
+        sentences.append(f"요구 연차는 {year_span(start, end)}입니다.")
+    if job["location"] and job["location"] not in {"한국"}:
+        sentences.append(f"근무지는 {job['location']}입니다.")
+    if "유연근무" in tags:
+        sentences.append("유연근무가 있습니다.")
+    if "재택" in tags:
+        sentences.append("재택 근무가 있습니다.")
     job["fit"] = fit
     job["score"] = fit
     job["fitLevel"] = level
-    job["parts"] = f"기술 {skill} · 경력 {career} · 연봉 {pay} · 근무 {place}"
-    if junior_penalty:
-        job["parts"] += f" · 연차 -{junior_penalty}"
     job["yearLabel"] = year_label(start, end)
-    job["payLabel"] = pay_label
-    job["workTags"] = tags
-    job["summary"] = " ".join((skill_note, career_note, pay_note, place_note))
+    job["workTags"] = [tag for tag in tags if tag in {"유연근무", "재택"}]
+    job["summary"] = " ".join(sentences)
+    job.pop("parts", None)
+    job.pop("payLabel", None)
 
 
 def apply_scores(jobs: list[dict], profile: dict) -> None:
@@ -655,7 +648,7 @@ def main() -> None:
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     OUTPUT.write_text(json.dumps(output, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     for job in selected:
-        print(f"{job['fit']:3} {job['fitLevel']} {job['parts']} | {job['company']} | {job['title']}")
+        print(f"{job['fit']:3} {job['fitLevel']} | {job['company']} | {job['title']}")
     print(f"{len(selected)}개 국내 공고를 {OUTPUT}에 저장했습니다.")
 
 
