@@ -1,0 +1,404 @@
+{
+  "generatedAt": "2026-12-05T04:51:11.903386Z",
+  "region": "한국",
+  "source": "원티드",
+  "briefingSource": "rules",
+  "briefing": [
+    "오늘 국내 공고 18개를 골랐습니다.",
+    "분야별로 파이썬 6개, 웹 6개, AI 6개입니다.",
+    "먼저 볼 만한 공고는 뤼튼테크놀로지스의 Backend Engineer입니다."
+  ],
+  "profile": {
+    "headline": "파이썬, 웹, AI",
+    "note": "공개 저장소에서 확인한 기술입니다. 검색어를 고치면 다음 수집부터 반영됩니다. 전화, 메일, 주소는 넣지 마세요.",
+    "groups": [
+      "파이썬",
+      "웹",
+      "AI"
+    ],
+    "keywords": [
+      "python",
+      "파이썬",
+      "javascript",
+      "자바스크립트",
+      "프론트엔드",
+      "프론트",
+      "html",
+      "css",
+      "웹개발",
+      "웹 개발",
+      "ai",
+      "인공지능",
+      "생성형",
+      "gemini",
+      "llm"
+    ]
+  },
+  "items": [
+    {
+      "id": 299607,
+      "title": "Backend Engineer",
+      "company": "뤼튼테크놀로지스",
+      "location": "서울",
+      "employment": "정규직",
+      "newbie": false,
+      "deadline": "상시",
+      "url": "https://www.wanted.co.kr/wd/299607",
+      "source": "원티드",
+      "country": "한국",
+      "storyKey": "wanted:299607",
+      "category": "파이썬",
+      "keywords": [
+        "python"
+      ],
+      "score": 3,
+      "summary": "파이썬 기준과 맞습니다. 모집 내용에서 찾은 단어: python",
+      "isNew": false
+    },
+    {
+      "id": 401988,
+      "title": "온사이트 프론트엔드 개발자",
+      "company": "스콘에이아이(SconAI)",
+      "location": "서울",
+      "employment": "계약직",
+      "newbie": true,
+      "deadline": "상시",
+      "url": "https://www.wanted.co.kr/wd/401988",
+      "source": "원티드",
+      "country": "한국",
+      "storyKey": "wanted:401988",
+      "category": "웹",
+      "keywords": [
+        "프론트엔드"
+      ],
+      "score": 4,
+      "summary": "웹 기준과 맞습니다. 제목에서 찾은 단어: 프론트엔드",
+      "isNew": false
+    },
+    {
+      "id": 356821,
+      "title": "3D Reconstruction AI Engineer",
+      "company": "메디트(Medit)",
+      "location": "서울",
+      "employment": "정규직",
+      "newbie": false,
+      "deadline": "상시",
+      "url": "https://www.wanted.co.kr/wd/356821",
+      "source": "원티드",
+      "country": "한국",
+      "storyKey": "wanted:356821",
+      "category": "AI",
+      "keywords": [
+        "ai"
+      ],
+      "score": 4,
+      "summary": "AI 기준과 맞습니다. 제목에서 찾은 단어: ai",
+      "isNew": false
+    },
+    {
+      "id": 339287,
+      "title": "Robot Simulation & Software Engineer",
+      "company": "엔닷라이트",
+      "location": "경기",
+      "employment": "정규직",
+      "newbie": true,
+      "deadline": "상시",
+      "url": "https://www.wanted.co.kr/wd/339287",
+      "source": "원티드",
+      "country": "한국",
+      "storyKey": "wanted:339287",
+      "category": "파이썬",
+      "keywords": [
+        "python"
+      ],
+      "score": 1,
+      "summary": "파이썬 기준과 맞습니다. 모집 내용에서 찾은 단어: python",
+      "isNew": false
+    },
+    {
+      "id": 401772,
+      "title": "[인턴]패키지 SW 개발자(웹에디터, 파일업로더, 문서뷰어, 전자문서 협업 등)",
+      "company": "태그프리",
+      "location": "서울",
+      "employment": "인턴",
+      "newbie": true,
+      "deadline": "상시",
+      "url": "https://www.wanted.co.kr/wd/401772",
+      "source": "원티드",
+      "country": "한국",
+      "storyKey": "wanted:401772",
+      "category": "웹",
+      "keywords": [
+        "javascript",
+        "프론트엔드",
+        "html",
+        "css"
+      ],
+      "score": 4,
+      "summary": "웹 기준과 맞습니다. 모집 내용에서 찾은 단어: javascript, 프론트엔드, html, css",
+      "isNew": false
+    },
+    {
+      "id": 215978,
+      "title": "AI Engineer_생성형 AI Agent개발",
+      "company": "제논",
+      "location": "서울",
+      "employment": "정규직",
+      "newbie": false,
+      "deadline": "상시",
+      "url": "https://www.wanted.co.kr/wd/215978",
+      "source": "원티드",
+      "country": "한국",
+      "storyKey": "wanted:215978",
+      "category": "AI",
+      "keywords": [
+        "ai",
+        "생성형"
+      ],
+      "score": 4,
+      "summary": "AI 기준과 맞습니다. 제목에서 찾은 단어: ai, 생성형",
+      "isNew": false
+    },
+    {
+      "id": 339170,
+      "title": "AI/ML 엔지니어",
+      "company": "루모스",
+      "location": "서울",
+      "employment": "정규직",
+      "newbie": true,
+      "deadline": "상시",
+      "url": "https://www.wanted.co.kr/wd/339170",
+      "source": "원티드",
+      "country": "한국",
+      "storyKey": "wanted:339170",
+      "category": "파이썬",
+      "keywords": [
+        "python"
+      ],
+      "score": 1,
+      "summary": "파이썬 기준과 맞습니다. 모집 내용에서 찾은 단어: python",
+      "isNew": false
+    },
+    {
+      "id": 298925,
+      "title": "[AI Platform Div] 프론트엔드 웹 개발자",
+      "company": "베이글코드(Bagelcode)",
+      "location": "서울",
+      "employment": "정규직",
+      "newbie": false,
+      "deadline": "상시",
+      "url": "https://www.wanted.co.kr/wd/298925",
+      "source": "원티드",
+      "country": "한국",
+      "storyKey": "wanted:298925",
+      "category": "웹",
+      "keywords": [
+        "프론트엔드",
+        "웹 개발"
+      ],
+      "score": 4,
+      "summary": "웹 기준과 맞습니다. 제목에서 찾은 단어: 프론트엔드, 웹 개발",
+      "isNew": false
+    },
+    {
+      "id": 401745,
+      "title": "AI활용 개발자",
+      "company": "바른반려연구소",
+      "location": "서울",
+      "employment": "정규직",
+      "newbie": false,
+      "deadline": "상시",
+      "url": "https://www.wanted.co.kr/wd/401745",
+      "source": "원티드",
+      "country": "한국",
+      "storyKey": "wanted:401745",
+      "category": "AI",
+      "keywords": [
+        "ai"
+      ],
+      "score": 3,
+      "summary": "AI 기준과 맞습니다. 제목에서 찾은 단어: ai",
+      "isNew": false
+    },
+    {
+      "id": 319750,
+      "title": "Speech AI Data Engineer",
+      "company": "네오사피엔스(타입캐스트)",
+      "location": "서울",
+      "employment": "정규직",
+      "newbie": false,
+      "deadline": "상시",
+      "url": "https://www.wanted.co.kr/wd/319750",
+      "source": "원티드",
+      "country": "한국",
+      "storyKey": "wanted:319750",
+      "category": "파이썬",
+      "keywords": [
+        "python"
+      ],
+      "score": 1,
+      "summary": "파이썬 기준과 맞습니다. 모집 내용에서 찾은 단어: python",
+      "isNew": false
+    },
+    {
+      "id": 401602,
+      "title": "인터랙티브 프론트엔드 개발자",
+      "company": "엑스바이브",
+      "location": "서울",
+      "employment": "정규직",
+      "newbie": true,
+      "deadline": "상시",
+      "url": "https://www.wanted.co.kr/wd/401602",
+      "source": "원티드",
+      "country": "한국",
+      "storyKey": "wanted:401602",
+      "category": "웹",
+      "keywords": [
+        "프론트엔드"
+      ],
+      "score": 3,
+      "summary": "웹 기준과 맞습니다. 제목에서 찾은 단어: 프론트엔드",
+      "isNew": false
+    },
+    {
+      "id": 401626,
+      "title": "[인턴] AI 개발자 (AI 네이티브)",
+      "company": "포커스원",
+      "location": "서울",
+      "employment": "인턴",
+      "newbie": true,
+      "deadline": "상시",
+      "url": "https://www.wanted.co.kr/wd/401626",
+      "source": "원티드",
+      "country": "한국",
+      "storyKey": "wanted:401626",
+      "category": "AI",
+      "keywords": [
+        "ai"
+      ],
+      "score": 3,
+      "summary": "AI 기준과 맞습니다. 제목에서 찾은 단어: ai",
+      "isNew": false
+    },
+    {
+      "id": 240941,
+      "title": "Data Engineer",
+      "company": "아임웹",
+      "location": "서울",
+      "employment": "정규직",
+      "newbie": false,
+      "deadline": "상시",
+      "url": "https://www.wanted.co.kr/wd/240941",
+      "source": "원티드",
+      "country": "한국",
+      "storyKey": "wanted:240941",
+      "category": "파이썬",
+      "keywords": [
+        "python"
+      ],
+      "score": 1,
+      "summary": "파이썬 기준과 맞습니다. 모집 내용에서 찾은 단어: python",
+      "isNew": false
+    },
+    {
+      "id": 401481,
+      "title": "MES 개발자 (Java / javascript)",
+      "company": "다겸",
+      "location": "서울",
+      "employment": "정규직",
+      "newbie": false,
+      "deadline": "상시",
+      "url": "https://www.wanted.co.kr/wd/401481",
+      "source": "원티드",
+      "country": "한국",
+      "storyKey": "wanted:401481",
+      "category": "웹",
+      "keywords": [
+        "javascript"
+      ],
+      "score": 3,
+      "summary": "웹 기준과 맞습니다. 제목에서 찾은 단어: javascript",
+      "isNew": false
+    },
+    {
+      "id": 401625,
+      "title": "AI 개발자 정규직(AI 네이티브)",
+      "company": "포커스원",
+      "location": "서울",
+      "employment": "정규직",
+      "newbie": false,
+      "deadline": "상시",
+      "url": "https://www.wanted.co.kr/wd/401625",
+      "source": "원티드",
+      "country": "한국",
+      "storyKey": "wanted:401625",
+      "category": "AI",
+      "keywords": [
+        "ai"
+      ],
+      "score": 3,
+      "summary": "AI 기준과 맞습니다. 제목에서 찾은 단어: ai",
+      "isNew": false
+    },
+    {
+      "id": 222550,
+      "title": "[개발 본부] 주니어 백엔드 개발자 (전문연구요원 가능)",
+      "company": "매드업",
+      "location": "서울",
+      "employment": "정규직",
+      "newbie": false,
+      "deadline": "2027-01-03",
+      "url": "https://www.wanted.co.kr/wd/222550",
+      "source": "원티드",
+      "country": "한국",
+      "storyKey": "wanted:222550",
+      "category": "파이썬",
+      "keywords": [
+        "python"
+      ],
+      "score": 1,
+      "summary": "파이썬 기준과 맞습니다. 모집 내용에서 찾은 단어: python",
+      "isNew": false
+    },
+    {
+      "id": 401359,
+      "title": "[코오롱몰] 이커머스 웹 개발자 (7년 이상)",
+      "company": "퍼플아이오",
+      "location": "서울",
+      "employment": "계약직",
+      "newbie": false,
+      "deadline": "2026-12-20",
+      "url": "https://www.wanted.co.kr/wd/401359",
+      "source": "원티드",
+      "country": "한국",
+      "storyKey": "wanted:401359",
+      "category": "웹",
+      "keywords": [
+        "웹 개발"
+      ],
+      "score": 3,
+      "summary": "웹 기준과 맞습니다. 제목에서 찾은 단어: 웹 개발",
+      "isNew": false
+    },
+    {
+      "id": 401467,
+      "title": "데이터 크롤링 및 AI 활용 개발",
+      "company": "콘센트릭스서비스코리아",
+      "location": "서울",
+      "employment": "정규직",
+      "newbie": false,
+      "deadline": "상시",
+      "url": "https://www.wanted.co.kr/wd/401467",
+      "source": "원티드",
+      "country": "한국",
+      "storyKey": "wanted:401467",
+      "category": "AI",
+      "keywords": [
+        "ai"
+      ],
+      "score": 3,
+      "summary": "AI 기준과 맞습니다. 제목에서 찾은 단어: ai",
+      "isNew": false
+    }
+  ]
+}
