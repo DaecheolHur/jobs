@@ -563,16 +563,11 @@ def choose(jobs: list[dict], names: list[str]) -> list[dict]:
 
 def rule_briefing(items: list[dict]) -> list[str]:
     best = max(items, key=lambda item: item.get("fit", 0))
-    lines = [
+    return [
+        "개인에게 맞춤 정보를 추천합니다.",
         f"오늘 {len(items)}개 공고에 적합 점수를 붙였습니다.",
         f"가장 높은 점수는 {best['company']}의 {best['fit']}점입니다.",
-        "15년 경력보다 요구 연차가 짧으면 경력 점수가 낮아집니다.",
     ]
-    if not any(item.get("payLabel") not in (None, "", "연봉 미기재") for item in items):
-        lines.append("이번 목록에는 연봉이 적힌 공고가 없습니다. 그 항목은 낮게 두었습니다.")
-    if not any("제주" in item["location"] or "재택" in (item.get("workTags") or []) for item in items):
-        lines.append("제주나 재택 공고는 없습니다. 다른 지역 출근은 근무 점수가 낮습니다.")
-    return lines
 
 
 def gemini_briefing(items: list[dict]) -> list[str]:
