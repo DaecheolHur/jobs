@@ -158,7 +158,7 @@ function renderJobs(){
  const main=document.createElement("div");
  const meta=document.createElement("div");
  meta.className="news-meta";
- const bits=[item.fitLevel,item.category,item.yearLabel,item.location,item.employment].concat(item.workTags||[]);
+ const bits=[item.fitLevel,item.category,item.location,item.employment].concat(item.workTags||[]);
  if(item.deadline&&item.deadline!=="상시") bits.push("마감 "+item.deadline);
  else bits.push("상시");
  bits.filter(Boolean).forEach(text=>{
@@ -187,16 +187,13 @@ function renderJobs(){
  level.textContent=item.fitLevel||"";
  score.appendChild(level);
  top.append(main,score);
- const summary=document.createElement("p");
- summary.className="news-summary";
- summary.textContent=item.summary;
  const link=document.createElement("a");
  link.className="news-link";
  link.href=item.url;
  link.target="_blank";
  link.rel="noopener noreferrer";
  link.textContent="원티드에서 보기";
- card.append(top,summary,link);
+ card.append(top,link);
   grid.appendChild(card);
  });
 }

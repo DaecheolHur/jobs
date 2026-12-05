@@ -238,53 +238,25 @@ def core_is_preferred_only(title: str) -> bool:
     return in_preferred and not in_required
 
 
-def year_label(start: int | None, end: int | None) -> str:
-    if start is None and end is None:
-        return "경력 연차 없음"
-    if start in (None, 0) and end:
-        return f"신입~{end}년"
-    if start and end:
-        return f"경력 {start}–{end}년"
-    if start:
-        return f"경력 {start}년 이상"
-    return f"경력 {end}년 이하"
-
-
-def skill_score(title: str, text: str) -> tuple[int, str]:
+def skill_score(title: str, text: str) -> int:
     preferred_only = core_is_preferred_only(title)
     core_title = any(contains(title, skill) for skill in CORE_SKILLS)
     core_body = any(contains(text, skill) for skill in CORE_SKILLS)
     points = 0
-    note = "제목과 하는 일에서 C#이나 .NET을 찾지 못했습니다."
     if core_title and not preferred_only:
         points = 24
-        note = "제목에 C# 또는 .NET이 있습니다."
     elif core_title and preferred_only:
         points = 14
-        note = "C#은 우대 조건입니다."
     elif core_body:
         points = 14
-        note = "하는 일에 C# 또는 .NET이 있습니다."
     haystack = f"{title}\n{text}"
     if re.search(r"winforms|wpf|windows|응용프로그램|응용 프로그램", haystack, re.I):
         points += 10
-        note = note.rstrip(".") + ". Windows 응용 경험과 겹칩니다."
     if any(contains(title, word) for word in MEDICAL_WORDS):
         points += 12
-        note = note.rstrip(".") + ". 병원 정보 분야입니다."
     if points and re.search(r"mssql|sql\s*server|oracle", haystack, re.I):
         points += 4
-    return min(40, points), note
-
-
-def year_span(start: int | None, end: int | None) -> str:
-    if start in (None, 0) and end:
-        return f"신입부터 {end}년"
-    if start and end:
-        return f"{start}년에서 {end}년"
-    if start:
-        return f"{start}년 이상"
-    return f"{end}년 이하"
+    return min(40, points)
 
 
 def career_points(start: int | None, end: int | None, years: int | None) -> int:
@@ -362,7 +334,7 @@ def score_job(job: dict, detail: dict, profile: dict, private: dict) -> None:
     years = as_int(private.get("careerYears"))
     home = str(private.get("home") or "")
     current_pay = as_int(private.get("salaryManwon"))
-    skill, skill_note = skill_score(job["title"], text)
+    skill = skill_score(job["title"], text)
     career = career_points(start, end, years)
     pay = salary_points(text, current_pay)
     place, tags = work_points(
@@ -376,23 +348,14 @@ def score_job(job: dict, detail: dict, profile: dict, private: dict) -> None:
         level = "보통"
     else:
         level = "낮음"
-    sentences = [skill_note]
-    if start is not None or end is not None:
-        sentences.append(f"요구 연차는 {year_span(start, end)}입니다.")
-    if job["location"] and job["location"] not in {"한국"}:
-        sentences.append(f"근무지는 {job['location']}입니다.")
-    if "유연근무" in tags:
-        sentences.append("유연근무가 있습니다.")
-    if "재택" in tags:
-        sentences.append("재택 근무가 있습니다.")
     job["fit"] = fit
     job["score"] = fit
     job["fitLevel"] = level
-    job["yearLabel"] = year_label(start, end)
     job["workTags"] = [tag for tag in tags if tag in {"유연근무", "재택"}]
-    job["summary"] = " ".join(sentences)
+    job.pop("summary", None)
     job.pop("parts", None)
     job.pop("payLabel", None)
+    job.pop("yearLabel", None)
 
 
 def apply_scores(jobs: list[dict], profile: dict) -> None:
@@ -510,9 +473,6 @@ def decorate(job: dict, order: list[str]) -> None:
     job["score"] = sum(
         len(item["keywords"]) + (2 if item["where"] == "제목" else 0)
         for item in job["hits"].values()
-    )
-    job["summary"] = (
-        f"{category} 기준과 맞습니다. {bucket['where']}에서 찾은 단어: {', '.join(keywords[:4])}"
     )
     job.pop("hits", None)
 

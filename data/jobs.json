@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T05:23:35.965860Z",
+  "generatedAt": "2026-12-05T05:26:16.528441Z",
   "region": "한국",
   "source": "원티드",
   "briefingSource": "rules",
@@ -50,10 +50,8 @@
         ".net"
       ],
       "score": 72,
-      "summary": "제목에 C# 또는 .NET이 있습니다. Windows 응용 경험과 겹칩니다. 요구 연차는 3년에서 10년입니다. 근무지는 경기입니다. 유연근무가 있습니다.",
       "fit": 72,
       "fitLevel": "추천",
-      "yearLabel": "경력 3–10년",
       "workTags": [
         "유연근무"
       ],
@@ -76,10 +74,8 @@
         ".net"
       ],
       "score": 67,
-      "summary": "제목에 C# 또는 .NET이 있습니다. 요구 연차는 7년에서 15년입니다. 근무지는 서울입니다. 유연근무가 있습니다.",
       "fit": 67,
       "fitLevel": "보통",
-      "yearLabel": "경력 7–15년",
       "workTags": [
         "유연근무"
       ],
@@ -103,10 +99,8 @@
         "wpf"
       ],
       "score": 64,
-      "summary": "제목에 C# 또는 .NET이 있습니다. Windows 응용 경험과 겹칩니다. 요구 연차는 신입부터 10년입니다. 근무지는 서울입니다.",
       "fit": 64,
       "fitLevel": "보통",
-      "yearLabel": "신입~10년",
       "workTags": [],
       "isNew": false
     },
@@ -127,10 +121,8 @@
         "c#"
       ],
       "score": 62,
-      "summary": "제목에 C# 또는 .NET이 있습니다. 요구 연차는 5년에서 11년입니다. 근무지는 서울입니다. 유연근무가 있습니다.",
       "fit": 62,
       "fitLevel": "보통",
-      "yearLabel": "경력 5–11년",
       "workTags": [
         "유연근무"
       ],
@@ -153,10 +145,8 @@
         "c#"
       ],
       "score": 48,
-      "summary": "C#은 우대 조건입니다. 요구 연차는 5년에서 10년입니다. 근무지는 경기입니다.",
       "fit": 48,
       "fitLevel": "낮음",
-      "yearLabel": "경력 5–10년",
       "workTags": [],
       "isNew": false
     },
@@ -177,10 +167,8 @@
         "emr"
       ],
       "score": 42,
-      "summary": "제목과 하는 일에서 C#이나 .NET을 찾지 못했습니다. 병원 정보 분야입니다. 요구 연차는 신입부터 10년입니다. 근무지는 서울입니다.",
       "fit": 42,
       "fitLevel": "낮음",
-      "yearLabel": "신입~10년",
       "workTags": [],
       "isNew": false
     },
@@ -201,10 +189,8 @@
         ".net"
       ],
       "score": 40,
-      "summary": "제목에 C# 또는 .NET이 있습니다. Windows 응용 경험과 겹칩니다. 요구 연차는 신입부터 2년입니다. 근무지는 경기입니다. 유연근무가 있습니다.",
       "fit": 40,
       "fitLevel": "낮음",
-      "yearLabel": "신입~2년",
       "workTags": [
         "유연근무"
       ],
@@ -227,10 +213,8 @@
         "c#"
       ],
       "score": 22,
-      "summary": "하는 일에 C# 또는 .NET이 있습니다. Windows 응용 경험과 겹칩니다. 요구 연차는 1년에서 5년입니다. 근무지는 경기입니다.",
       "fit": 22,
       "fitLevel": "낮음",
-      "yearLabel": "경력 1–5년",
       "workTags": [],
       "isNew": false
     },
@@ -251,10 +235,8 @@
         ".net"
       ],
       "score": 22,
-      "summary": "제목에 C# 또는 .NET이 있습니다. 요구 연차는 1년에서 5년입니다. 근무지는 서울입니다.",
       "fit": 22,
       "fitLevel": "낮음",
-      "yearLabel": "경력 1–5년",
       "workTags": [],
       "isNew": false
     },
@@ -275,10 +257,8 @@
         "c#"
       ],
       "score": 22,
-      "summary": "제목에 C# 또는 .NET이 있습니다. 요구 연차는 신입부터 4년입니다. 근무지는 서울입니다.",
       "fit": 22,
       "fitLevel": "낮음",
-      "yearLabel": "신입~4년",
       "workTags": [],
       "isNew": false
     }
