@@ -19,7 +19,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 PROFILE = ROOT / "profile.json"
 OUTPUT = ROOT / "data" / "jobs.json"
-USER_AGENT = "Mozilla/5.0 (compatible; DailyJobs/1.0; +https://github.com/DaecheolHur/jobs)"
+USER_AGENT = (
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+    "(KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36"
+)
 MODEL = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
 WANTED = "https://www.wanted.co.kr/api/chaos/search/v1/results"
 DETAIL = "https://www.wanted.co.kr/api/v4/jobs/"
@@ -73,6 +76,9 @@ KOREA = {"한국", "대한민국", "korea", "kr"}
 
 def fetch(url: str, data: bytes | None = None, headers: dict[str, str] | None = None) -> bytes:
     request_headers = {"User-Agent": USER_AGENT, "Accept": "application/json"}
+    if "wanted.co.kr" in url:
+        request_headers["Referer"] = "https://www.wanted.co.kr/"
+        request_headers["Accept-Language"] = "ko-KR,ko;q=0.9"
     request_headers.update(headers or {})
     request = urllib.request.Request(url, data=data, headers=request_headers)
     with urllib.request.urlopen(request, timeout=25) as response:
@@ -389,7 +395,10 @@ def main() -> None:
         decorate(job, names)
     selected = choose(jobs, names)
     if not selected:
-        raise RuntimeError("조건에 맞는 국내 공고가 없습니다. 기존 데이터는 변경하지 않습니다.")
+        if OUTPUT.exists():
+            print("새 공고를 가져오지 못했습니다. 기존 목록을 유지합니다.", file=sys.stderr)
+            return
+        raise RuntimeError("조건에 맞는 국내 공고가 없습니다.")
     for job in selected:
         job["isNew"] = bool(known) and job["storyKey"] not in known
     ai_lines = gemini_briefing(selected)
