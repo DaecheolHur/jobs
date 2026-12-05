@@ -9,7 +9,7 @@ on:
       - "profile.json"
       - ".github/workflows/update-jobs.yml"
   schedule:
-    - cron: "23 0 * * *"
+    - cron: "0 3 * * *"
   workflow_dispatch:
 
 permissions:
