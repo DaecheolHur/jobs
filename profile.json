@@ -1,21 +1,16 @@
 {
-  "headline": "파이썬, 웹, AI",
-  "note": "공개 저장소에서 확인한 기술입니다. 검색어를 고치면 다음 수집부터 반영됩니다. 전화, 메일, 주소는 넣지 마세요.",
+  "headline": "C# · .NET · 의료정보",
+  "note": "병원 정보시스템과 Windows 응용 프로그램을 만들어 온 경력 기준입니다. 제목이나 하는 일에 C#, .NET, WPF, EMR이 있는 국내 공고만 고릅니다. 전화, 메일, 주소, 연봉은 넣지 마세요.",
   "groups": [
     {
-      "name": "파이썬",
-      "queries": ["python", "파이썬"],
-      "keywords": ["python", "파이썬"]
+      "name": "C#/.NET",
+      "queries": ["C#", "C# 개발", ".NET 개발", "닷넷", "WPF", "ASP.NET", "Windows 개발"],
+      "keywords": ["c#", ".net", "닷넷", "wpf", "winform", "winforms", "vb.net", "asp.net"]
     },
     {
-      "name": "웹",
-      "queries": ["javascript", "자바스크립트", "프론트엔드", "웹 개발"],
-      "keywords": ["javascript", "자바스크립트", "프론트엔드", "프론트", "html", "css", "웹개발", "웹 개발"]
-    },
-    {
-      "name": "AI",
-      "queries": ["AI 개발", "인공지능", "생성형 AI"],
-      "keywords": ["ai", "인공지능", "생성형", "gemini", "llm"]
+      "name": "의료정보",
+      "queries": ["EMR", "전자의무기록", "병원 EMR"],
+      "keywords": ["emr", "ocs", "전자의무기록", "의료정보", "병원정보"]
     }
   ]
 }

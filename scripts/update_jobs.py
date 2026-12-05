@@ -23,9 +23,23 @@ USER_AGENT = "Mozilla/5.0 (compatible; DailyJobs/1.0; +https://github.com/Daeche
 MODEL = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
 WANTED = "https://www.wanted.co.kr/api/chaos/search/v1/results"
 DETAIL = "https://www.wanted.co.kr/api/v4/jobs/"
-ROLE_WORDS = ("개발", "엔지니어", "engineer", "developer", "프로그래머", "퍼블리셔", "풀스택", "백엔드", "프론트")
+OTHER_STACKS = ("python", "java", "typescript", "golang", "javascript", "c++", "kotlin", "php", "ruby")
+ROLE_WORDS = (
+    "개발",
+    "엔지니어",
+    "engineer",
+    "developer",
+    "프로그래머",
+    "퍼블리셔",
+    "풀스택",
+    "백엔드",
+    "backend",
+    "back-end",
+    "프론트",
+)
 BLOCK_WORDS = (
     "마케팅",
+    "마케터",
     "영업",
     "디자이너",
     "인사",
@@ -39,6 +53,12 @@ BLOCK_WORDS = (
     "법무",
     "변호사",
     "pm",
+    "신입",
+    "인턴",
+    "주니어",
+    "junior",
+    "병역특례",
+    "전문연구요원",
 )
 PER_GROUP = 6
 TARGET = 18
@@ -76,7 +96,9 @@ def load_profile() -> dict:
 
 
 def contains(text: str, keyword: str) -> bool:
-    if re.fullmatch(r"[a-z0-9+#.+-]+", keyword, re.I):
+    if any(char in keyword for char in ".#"):
+        return keyword.casefold() in text.casefold()
+    if re.fullmatch(r"[a-z0-9+.-]+", keyword, re.I):
         return re.search(
             rf"(?<![a-z0-9]){re.escape(keyword)}(?![a-z0-9])",
             text,
@@ -95,6 +117,16 @@ def matched_keywords(text: str, keywords: list[str]) -> list[str]:
             for other in found
         )
     ]
+
+
+def keyword_is_focused(text: str, keyword: str) -> bool:
+    sentences = [part for part in re.split(r"[\n•]", text) if contains(part, keyword)]
+    if not sentences:
+        return False
+    return any(
+        sum(1 for name in OTHER_STACKS if contains(sentence, name)) < 2
+        for sentence in sentences
+    )
 
 
 def relevant_title(title: str) -> bool:
@@ -166,7 +198,7 @@ def normalize(row: dict) -> dict | None:
         "title": title,
         "company": company,
         "location": place,
-        "employment": EMPLOYMENT.get(clean_text(row.get("employment_type")), ""),
+        "employment": EMPLOYMENT.get(str(row.get("employment_type") or "").strip(), ""),
         "newbie": bool(row.get("is_newbie")),
         "deadline": deadline(row.get("due_time")),
         "url": f"https://www.wanted.co.kr/wd/{job_id}",
@@ -200,7 +232,7 @@ def collect(profile: dict) -> list[dict]:
                 continue
             for row in rows:
                 job = normalize(row)
-                if job is None or not relevant_title(job["title"]):
+                if job is None or job["employment"] == "인턴" or not relevant_title(job["title"]):
                     continue
                 title_hits = matched_keywords(job["title"], keywords)
                 if title_hits:
@@ -213,7 +245,12 @@ def collect(profile: dict) -> list[dict]:
                         print(f"본문 확인 실패 ({job['id']}): {error}", file=sys.stderr)
                         bodies[job["id"]] = ""
                     time.sleep(0.25)
-                body_hits = matched_keywords(bodies.get(job["id"], ""), keywords)
+                body = bodies.get(job["id"], "")
+                body_hits = [
+                    keyword
+                    for keyword in matched_keywords(body, keywords)
+                    if keyword_is_focused(body, keyword)
+                ]
                 if body_hits:
                     remember(found, job, group["name"], body_hits, "모집 내용")
             time.sleep(0.3)
@@ -276,6 +313,12 @@ def choose(jobs: list[dict], names: list[str]) -> list[dict]:
         if job["storyKey"] not in used:
             selected.append(job)
             used.add(job["storyKey"])
+    selected.sort(key=lambda job: (
+        0 if "제주" in job["location"] else 1,
+        0 if any(word in job["title"] for word in ("재택", "원격")) else 1,
+        -job["score"],
+        -job["id"],
+    ))
     return selected
 
 
@@ -287,6 +330,8 @@ def rule_briefing(items: list[dict]) -> list[str]:
         lines.append("분야별로 " + ", ".join(parts) + "입니다.")
     if items:
         lines.append(f"먼저 볼 만한 공고는 {items[0]['company']}의 {items[0]['title']}입니다.")
+    if not any("제주" in item["location"] for item in items):
+        lines.append("이번 수집에는 제주 근무 공고가 없습니다.")
     return lines
 
 
