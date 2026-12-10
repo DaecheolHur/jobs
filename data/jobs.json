@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-09T03:00:12.483252Z",
+  "generatedAt": "2026-12-10T03:00:15.309395Z",
   "region": "한국",
   "source": "원티드",
   "briefingSource": "rules",
   "briefing": [
     "개인에게 맞춤 정보를 추천합니다.",
-    "오늘 11개 공고에 적합 점수를 붙였습니다.",
+    "오늘 10개 공고에 적합 점수를 붙였습니다.",
     "가장 높은 점수는 스포츠투아이의 72점입니다."
   ],
   "profile": {
@@ -124,30 +124,6 @@
       "fit": 62,
       "fitLevel": "보통",
       "workTags": [],
-      "isNew": false
-    },
-    {
-      "id": 337992,
-      "title": "Backend Developer (C#)",
-      "company": "클로버추얼패션(CLOVirtualFashion)",
-      "location": "서울",
-      "employment": "정규직",
-      "newbie": false,
-      "deadline": "상시",
-      "url": "https://www.wanted.co.kr/wd/337992",
-      "source": "원티드",
-      "country": "한국",
-      "storyKey": "wanted:337992",
-      "category": "C#/.NET",
-      "keywords": [
-        "c#"
-      ],
-      "score": 62,
-      "fit": 62,
-      "fitLevel": "보통",
-      "workTags": [
-        "유연근무"
-      ],
       "isNew": false
     },
     {
