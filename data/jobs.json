@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-11T03:00:18.814768Z",
+  "generatedAt": "2026-12-12T03:00:13.896442Z",
   "region": "한국",
   "source": "원티드",
   "briefingSource": "rules",
   "briefing": [
     "개인에게 맞춤 정보를 추천합니다.",
-    "오늘 10개 공고에 적합 점수를 붙였습니다.",
+    "오늘 9개 공고에 적합 점수를 붙였습니다.",
     "가장 높은 점수는 스포츠투아이의 72점입니다."
   ],
   "profile": {
@@ -123,28 +123,6 @@
       "score": 62,
       "fit": 62,
       "fitLevel": "보통",
-      "workTags": [],
-      "isNew": false
-    },
-    {
-      "id": 388482,
-      "title": "[성남] 백엔드 개발자 (C# 개발자 우대)",
-      "company": "미스터마인드",
-      "location": "경기",
-      "employment": "정규직",
-      "newbie": false,
-      "deadline": "상시",
-      "url": "https://www.wanted.co.kr/wd/388482",
-      "source": "원티드",
-      "country": "한국",
-      "storyKey": "wanted:388482",
-      "category": "C#/.NET",
-      "keywords": [
-        "c#"
-      ],
-      "score": 48,
-      "fit": 48,
-      "fitLevel": "낮음",
       "workTags": [],
       "isNew": false
     },
