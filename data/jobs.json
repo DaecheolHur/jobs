@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-12T03:00:13.896442Z",
+  "generatedAt": "2026-12-13T03:00:11.565915Z",
   "region": "한국",
   "source": "원티드",
   "briefingSource": "rules",
   "briefing": [
     "개인에게 맞춤 정보를 추천합니다.",
-    "오늘 9개 공고에 적합 점수를 붙였습니다.",
+    "오늘 8개 공고에 적합 점수를 붙였습니다.",
     "가장 높은 점수는 스포츠투아이의 72점입니다."
   ],
   "profile": {
@@ -170,28 +170,6 @@
       "workTags": [
         "유연근무"
       ],
-      "isNew": false
-    },
-    {
-      "id": 399720,
-      "title": "Windows 어플리케이션 개발자",
-      "company": "비모소프트",
-      "location": "경기",
-      "employment": "정규직",
-      "newbie": false,
-      "deadline": "2026-12-12",
-      "url": "https://www.wanted.co.kr/wd/399720",
-      "source": "원티드",
-      "country": "한국",
-      "storyKey": "wanted:399720",
-      "category": "C#/.NET",
-      "keywords": [
-        "c#"
-      ],
-      "score": 22,
-      "fit": 22,
-      "fitLevel": "낮음",
-      "workTags": [],
       "isNew": false
     },
     {
