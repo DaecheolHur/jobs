@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-18T03:00:11.749218Z",
+  "generatedAt": "2026-12-19T03:00:12.609916Z",
   "region": "한국",
   "source": "원티드",
   "briefingSource": "rules",
   "briefing": [
     "개인에게 맞춤 정보를 추천합니다.",
-    "오늘 8개 공고에 적합 점수를 붙였습니다.",
+    "오늘 7개 공고에 적합 점수를 붙였습니다.",
     "가장 높은 점수는 스포츠투아이의 72점입니다."
   ],
   "profile": {
@@ -123,28 +123,6 @@
       "score": 62,
       "fit": 62,
       "fitLevel": "보통",
-      "workTags": [],
-      "isNew": false
-    },
-    {
-      "id": 393171,
-      "title": "[EMR/CRM] Product Engineer",
-      "company": "인티그레이션(메디스트림)",
-      "location": "서울",
-      "employment": "정규직",
-      "newbie": true,
-      "deadline": "상시",
-      "url": "https://www.wanted.co.kr/wd/393171",
-      "source": "원티드",
-      "country": "한국",
-      "storyKey": "wanted:393171",
-      "category": "의료정보",
-      "keywords": [
-        "emr"
-      ],
-      "score": 42,
-      "fit": 42,
-      "fitLevel": "낮음",
       "workTags": [],
       "isNew": false
     },
