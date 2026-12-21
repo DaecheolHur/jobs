@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-20T03:00:10.327035Z",
+  "generatedAt": "2026-12-21T03:00:13.457013Z",
   "region": "한국",
   "source": "원티드",
   "briefingSource": "rules",
   "briefing": [
     "개인에게 맞춤 정보를 추천합니다.",
-    "오늘 7개 공고에 적합 점수를 붙였습니다.",
+    "오늘 6개 공고에 적합 점수를 붙였습니다.",
     "가장 높은 점수는 스포츠투아이의 72점입니다."
   ],
   "profile": {
@@ -100,28 +100,6 @@
       ],
       "score": 64,
       "fit": 64,
-      "fitLevel": "보통",
-      "workTags": [],
-      "isNew": false
-    },
-    {
-      "id": 400358,
-      "title": "ASP.NET 중급 개발자",
-      "company": "오엠티아이코리아",
-      "location": "서울",
-      "employment": "정규직",
-      "newbie": false,
-      "deadline": "2026-12-20",
-      "url": "https://www.wanted.co.kr/wd/400358",
-      "source": "원티드",
-      "country": "한국",
-      "storyKey": "wanted:400358",
-      "category": "C#/.NET",
-      "keywords": [
-        "asp.net"
-      ],
-      "score": 62,
-      "fit": 62,
       "fitLevel": "보통",
       "workTags": [],
       "isNew": false
