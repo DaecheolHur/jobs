@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-21T03:00:13.457013Z",
+  "generatedAt": "2026-12-22T03:00:09.476347Z",
   "region": "한국",
   "source": "원티드",
   "briefingSource": "rules",
   "briefing": [
     "개인에게 맞춤 정보를 추천합니다.",
     "오늘 6개 공고에 적합 점수를 붙였습니다.",
-    "가장 높은 점수는 스포츠투아이의 72점입니다."
+    "가장 높은 점수는 인피니솔루션의 73점입니다."
   ],
   "profile": {
     "headline": "C# · .NET · 의료정보",
@@ -32,6 +32,28 @@
     ]
   },
   "items": [
+    {
+      "id": 404266,
+      "title": "Windows System Agent Developer (C++/C#)",
+      "company": "인피니솔루션",
+      "location": "서울",
+      "employment": "정규직",
+      "newbie": false,
+      "deadline": "상시",
+      "url": "https://www.wanted.co.kr/wd/404266",
+      "source": "원티드",
+      "country": "한국",
+      "storyKey": "wanted:404266",
+      "category": "C#/.NET",
+      "keywords": [
+        "c#"
+      ],
+      "score": 73,
+      "fit": 73,
+      "fitLevel": "추천",
+      "workTags": [],
+      "isNew": true
+    },
     {
       "id": 389787,
       "title": "솔루션 응용 SW 개발자–(C#/.NET · Windows 응용프로그램 / API)",
@@ -102,30 +124,6 @@
       "fit": 64,
       "fitLevel": "보통",
       "workTags": [],
-      "isNew": false
-    },
-    {
-      "id": 390062,
-      "title": "웹 풀스택 개발자 (주언어: .NET)",
-      "company": "스포츠투아이",
-      "location": "경기",
-      "employment": "정규직",
-      "newbie": true,
-      "deadline": "상시",
-      "url": "https://www.wanted.co.kr/wd/390062",
-      "source": "원티드",
-      "country": "한국",
-      "storyKey": "wanted:390062",
-      "category": "C#/.NET",
-      "keywords": [
-        ".net"
-      ],
-      "score": 40,
-      "fit": 40,
-      "fitLevel": "낮음",
-      "workTags": [
-        "유연근무"
-      ],
       "isNew": false
     },
     {
