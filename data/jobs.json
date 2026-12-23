@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-22T03:00:09.476347Z",
+  "generatedAt": "2026-12-23T03:00:28.492830Z",
   "region": "한국",
   "source": "원티드",
   "briefingSource": "rules",
   "briefing": [
     "개인에게 맞춤 정보를 추천합니다.",
-    "오늘 6개 공고에 적합 점수를 붙였습니다.",
+    "오늘 7개 공고에 적합 점수를 붙였습니다.",
     "가장 높은 점수는 인피니솔루션의 73점입니다."
   ],
   "profile": {
@@ -52,7 +52,7 @@
       "fit": 73,
       "fitLevel": "추천",
       "workTags": [],
-      "isNew": true
+      "isNew": false
     },
     {
       "id": 389787,
@@ -125,6 +125,28 @@
       "fitLevel": "보통",
       "workTags": [],
       "isNew": false
+    },
+    {
+      "id": 388482,
+      "title": "[성남] 백엔드 개발자 (C# 개발자 우대)",
+      "company": "미스터마인드",
+      "location": "경기",
+      "employment": "정규직",
+      "newbie": false,
+      "deadline": "상시",
+      "url": "https://www.wanted.co.kr/wd/388482",
+      "source": "원티드",
+      "country": "한국",
+      "storyKey": "wanted:388482",
+      "category": "C#/.NET",
+      "keywords": [
+        "c#"
+      ],
+      "score": 48,
+      "fit": 48,
+      "fitLevel": "낮음",
+      "workTags": [],
+      "isNew": true
     },
     {
       "id": 361810,
