@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T03:00:28.492830Z",
+  "generatedAt": "2026-12-24T03:00:11.087301Z",
   "region": "한국",
   "source": "원티드",
   "briefingSource": "rules",
@@ -146,7 +146,7 @@
       "fit": 48,
       "fitLevel": "낮음",
       "workTags": [],
-      "isNew": true
+      "isNew": false
     },
     {
       "id": 361810,
